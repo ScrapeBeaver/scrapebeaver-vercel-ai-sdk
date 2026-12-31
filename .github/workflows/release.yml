@@ -1,0 +1,32 @@
+name: Release
+
+# A tag vX.Y.Z publishes @scrapebeaver/ai-sdk X.Y.Z to npm, with provenance.
+# npm trusted publishing: no token. npm trusts this repository, this workflow (release.yml)
+# and the environment `npm`, as set up once on npmjs.com (package settings, Trusted publisher).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    # Only in the public repository: npm's provenance names it.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: npm
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        # Trusted publishing needs npm 11.5.1 or later; Node 24 ships it.
+        with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
+      - name: Tag matches the version
+        run: test "v$(node -p 'require("./package.json").version')" = "${{ github.ref_name }}"
+      - name: Install, typecheck, test, build
+        run: bash check.sh
+      - run: npm publish --provenance --access public

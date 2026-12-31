@@ -1,0 +1,83 @@
+{
+  "name": "@scrapebeaver/ai-sdk",
+  "version": "0.1.0",
+  "description": "Google Search, News, Images, Videos, AI Overview and ChatGPT/Gemini/Meta AI answers as tools for the Vercel AI SDK",
+  "license": "MIT",
+  "author": "ScrapeBeaver <dev@scrapebeaver.com>",
+  "homepage": "https://scrapebeaver.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ScrapeBeaver/scrapebeaver-vercel-ai-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ScrapeBeaver/scrapebeaver-vercel-ai-sdk/issues"
+  },
+  "keywords": [
+    "ai-sdk",
+    "vercel-ai-sdk",
+    "ai",
+    "tools",
+    "agent",
+    "llm",
+    "web-search",
+    "google-search",
+    "serp-api",
+    "google-news",
+    "google-images",
+    "ai-overview",
+    "chatgpt",
+    "gemini",
+    "scrapebeaver"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "SCRAPEBEAVER_LIVE=1 vitest run test/live.test.ts",
+    "lint": "publint --strict"
+  },
+  "dependencies": {
+    "scrapebeaver": "^0.2.0"
+  },
+  "peerDependencies": {
+    "ai": "^5.0.0 || ^6.0.0 || ^7.0.0",
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "devDependencies": {
+    "@ai-sdk/anthropic": "^4.0.120",
+    "@ai-sdk/openai": "^4.0.134",
+    "@types/node": "^22.20.8",
+    "ai": "^7.1.5",
+    "publint": "^0.3.25",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}
